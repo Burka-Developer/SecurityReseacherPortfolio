@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Inter', Helvetica, Arial, sans-serif;
+  --font-tight: 'Inter Tight', 'Inter', Helvetica, sans-serif;
+  --font-serif: 'Hedvig Letters Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Requested color scheme: #0A0C09, #1B1F1A, #2D3F0E, #8CB31D */
+  --void: #0a0c09;         /* rgb(10, 12, 9) */
+  --surface: #1b1f1a;      /* rgb(27, 31, 26) */
+  --moss: #2d3f0e;         /* rgb(45, 63, 14) */
+  --lime: #8cb31d;         /* rgb(140, 179, 29) */
+  --lime-bright: #a3cc29;
+
+  --paper: #eff3e8;        /* high-contrast botanical bone-white for editorial rhythm */
+  --paper-tint: #e3e8d8;
+  --ink-light: #f2f5ec;
+  --ink-light-muted: #939d89;
+  --ink-dark: #0a0c09;
+  --ink-dark-muted: #4b5244;
+
+  --rule-dark: rgba(242, 245, 236, 0.12);
+  --rule-lime: rgba(140, 179, 29, 0.28);
+  --rule-paper: rgba(10, 12, 9, 0.11);
+
+  --edge: clamp(16px, 1.8vw, 28px);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --hero-shift-y: 36vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--void);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--void);
+}
+
+.font-tight {
+  font-family: var(--font-tight);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Tactile micro-grain across surfaces */
+.grain-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+.grain-light::before {
+  opacity: 0.028;
+}
+
+/* =========================================================================
+   BASELINE AGENCY SIGNATURE STARTING CHOREOGRAPHY
+   Vertical rule sweeps left (heroShiftX), horizontal rule lifts (heroShiftY),
+   crosshair glides diagonally (heroShiftXY), preview frame blooms (heroShot),
+   headings wipe upward (heroClip + heroRise).
+   ========================================================================= */
+@keyframes heroShiftX {
+  0% {
+    transform: translateX(44.5vw);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroShiftY {
+  0% {
+    transform: translateY(var(--hero-shift-y));
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroShiftXY {
+  0% {
+    transform: translate(calc(-50% + 44.5vw), calc(-50% + var(--hero-shift-y))) rotate(-90deg) scale(1.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroClip {
+  0% {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(20px);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroShot {
+  0% {
+    transform: scale(0.08);
+    clip-path: inset(48% 48% 48% 48%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPanelSweep {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-ready .hero-rule-x {
+    animation: heroShiftX 1.15s var(--ease-out-expo) both;
+  }
+  .intro-ready .hero-rule-y {
+    animation: heroShiftY 1.1s var(--ease-out-expo) 0.08s both;
+  }
+  .intro-ready .hero-crosshair {
+    animation: heroShiftXY 1.2s var(--ease-out-expo) 0.05s both;
+  }
+  .intro-ready .hero-clip {
+    animation: heroClip 0.95s var(--ease-out-expo) calc(0.18s + var(--rise, 0) * 90ms) both;
+  }
+  .intro-ready .hero-shot {
+    transform-origin: center center;
+    animation: heroShot 1.05s var(--ease-out-expo) 0.22s both;
+  }
+  .intro-ready .hero-rise {
+    animation: heroRise 0.78s var(--ease-out-quart) calc(0.22s + var(--rise, 0) * 85ms) both;
+  }
+  .intro-ready .hero-curtain {
+    transform-origin: top center;
+    animation: heroPanelSweep 0.95s var(--ease-out-expo) both;
+  }
+}
+
+/* Clip-path scroll reveals matching baseline.agency — inset keeps non-zero height so IntersectionObserver fires reliably in Chromium */
+[data-reveal] {
+  clip-path: inset(12% 0 0 0);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: clip-path 1.1s var(--ease-out-expo), opacity 0.75s ease,
+    transform 1.05s var(--ease-out-expo);
+}
+
+[data-reveal] img {
+  transform: scale(1.06);
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+[data-reveal='true'] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal='true'] img {
+  transform: scale(1);
+}
+
+@layer components {
+  .roll-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+    min-height: 36px;
+    transition: transform 0.28s var(--ease-out-quart), background-color 0.25s ease, color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .roll-btn-stack {
+    position: relative;
+    display: inline-grid;
+    overflow: hidden;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .roll-btn-layer {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: transform 0.36s var(--ease-out-expo), opacity 0.28s ease;
+  }
+
+  .roll-btn-layer.base {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  .roll-btn-layer.reveal {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+
+  .roll-btn:hover .roll-btn-layer.base,
+  .roll-btn:focus-visible .roll-btn-layer.base {
+    transform: translateY(-115%);
+    opacity: 0;
+  }
+
+  .roll-btn:hover .roll-btn-layer.reveal,
+  .roll-btn:focus-visible .roll-btn-layer.reveal {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes statCarouselProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.stat-progress-bar {
+  transform-origin: left center;
+  animation: statCarouselProgress 6s linear forwards;
+}
+
+.stat-progress-bar[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes techCarousel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: techCarousel 36s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes eqBounce1 {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+@keyframes eqBounce2 {
+  0%, 100% { height: 13px; }
+  50% { height: 5px; }
+}
+@keyframes eqBounce3 {
+  0%, 100% { height: 7px; }
+  50% { height: 15px; }
+}
+@keyframes eqBounce4 {
+  0%, 100% { height: 11px; }
+  50% { height: 4px; }
+}
+
+.eq-on .eq-b1 { animation: eqBounce1 0.85s ease-in-out infinite; }
+.eq-on .eq-b2 { animation: eqBounce2 0.72s ease-in-out infinite 0.1s; }
+.eq-on .eq-b3 { animation: eqBounce3 0.94s ease-in-out infinite 0.2s; }
+.eq-on .eq-b4 { animation: eqBounce4 0.78s ease-in-out infinite 0.05s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes slideIn {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(0%); }
+}
+
+.status-dot {
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+.crosshair {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.crosshair::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.crosshair::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .eq-on .eq-b1,
+  .eq-on .eq-b2,
+  .eq-on .eq-b3,
+  .eq-on .eq-b4,
+  .status-dot,
+  .stat-progress-bar {
+    animation: none !important;
+  }
+  [data-reveal],
+  [data-reveal] img {
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
